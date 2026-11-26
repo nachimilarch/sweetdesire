@@ -1,0 +1,17 @@
+<%- include('partials/head') %>
+<section class="page-hero page-hero-sm"><div class="wrap"><h1>Your Cart</h1></div></section>
+<section class="section">
+  <div class="wrap cart-layout" data-cart-page>
+    <div data-cart-lines></div>
+    <aside class="summary" data-cart-summary hidden>
+      <h3>Order summary</h3>
+      <div class="sum-row"><span>Subtotal</span><span data-sum-subtotal></span></div>
+      <div class="sum-row"><span>Delivery</span><span data-sum-delivery></span></div>
+      <p class="muted small" data-sum-note></p>
+      <div class="sum-row sum-total"><span>Total</span><span data-sum-total></span></div>
+      <a href="/checkout" class="btn btn-block btn-lg">Proceed to checkout</a>
+      <a href="#" class="btn btn-wa btn-block" target="_blank" rel="noopener" data-cart-wa>Send this order on WhatsApp</a>
+    </aside>
+  </div>
+</section>
+<%- include('partials/foot') %>

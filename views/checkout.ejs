@@ -1,0 +1,56 @@
+<%- include('partials/head') %>
+<section class="page-hero page-hero-sm"><div class="wrap"><h1>Checkout</h1></div></section>
+<section class="section">
+  <div class="wrap"><ol class="stepper"><li class="done">Cart</li><li class="on">Details &amp; payment</li><li>Confirmation</li></ol></div>
+  <div class="wrap cart-layout">
+    <form method="post" action="/checkout" class="checkout-form" data-checkout-form novalidate>
+      <% if (errors.length) { %>
+        <div class="alert"><strong>Please check the following:</strong><ul><% errors.forEach(function (e) { %><li><%= e %></li><% }) %></ul></div>
+      <% } %>
+      <input type="hidden" name="cart" data-cart-field>
+      <h3>Contact</h3>
+      <div class="form-grid">
+        <label>Full name<input name="name" required autocomplete="name" value="<%= values.name || '' %>"></label>
+        <label>Mobile number<input name="phone" required inputmode="tel" autocomplete="tel" placeholder="10-digit mobile" value="<%= values.phone || '' %>"></label>
+        <label class="span-2">Email<input name="email" type="email" required autocomplete="email" value="<%= values.email || '' %>"></label>
+      </div>
+      <h3>Delivery address</h3>
+      <div class="form-grid">
+        <label class="span-2">Address<textarea name="address" rows="2" required autocomplete="street-address"><%= values.address || '' %></textarea></label>
+        <label>City<input name="city" required autocomplete="address-level2" value="<%= values.city || '' %>"></label>
+        <label>State<input name="state" required autocomplete="address-level1" value="<%= values.state || '' %>"></label>
+        <label>PIN code<input name="pincode" required inputmode="numeric" maxlength="6" autocomplete="postal-code" value="<%= values.pincode || '' %>"></label>
+        <label class="span-2">Order notes (optional)<textarea name="notes" rows="2" placeholder="Gift message, preferred delivery date..."><%= values.notes || '' %></textarea></label>
+      </div>
+      <h3>Payment</h3>
+      <div class="pay-options">
+        <% if (payment.available) { %>
+        <label class="pay-option">
+          <input type="radio" name="payment_method" value="online" <%= values.payment_method !== 'whatsapp' ? 'checked' : '' %>>
+          <span><strong>Pay online</strong><em>UPI, cards, net banking and wallets, secured by Cashfree</em></span>
+        </label>
+        <% } %>
+        <label class="pay-option">
+          <input type="radio" name="payment_method" value="whatsapp" <%= !payment.available || values.payment_method === 'whatsapp' ? 'checked' : '' %>>
+          <span><strong>Confirm on WhatsApp</strong><em>Place the order now; we confirm the batch date and payment on WhatsApp</em></span>
+        </label>
+      </div>
+      <% if (payment.simulator) { %>
+        <p class="test-note"><strong>Test mode:</strong> Cashfree keys are not set, so online payments go to a local simulator. No real money moves.</p>
+      <% } else if (payment.configured && payment.env === 'sandbox') { %>
+        <p class="test-note"><strong>Test mode:</strong> payments go to the Cashfree sandbox. No real money moves.</p>
+      <% } %>
+      <p class="muted small consent">By placing this order you agree to our <a href="/terms">Terms &amp; Conditions</a>, <a href="/refund-policy">Refund &amp; Returns Policy</a> and <a href="/privacy-policy">Privacy Policy</a>.</p>
+      <button class="btn btn-lg btn-block" type="submit">Place order</button>
+    </form>
+    <aside class="summary" data-checkout-summary>
+      <h3>Your order</h3>
+      <div data-mini-lines></div>
+      <div class="sum-row"><span>Subtotal</span><span data-sum-subtotal></span></div>
+      <div class="sum-row"><span>Delivery</span><span data-sum-delivery></span></div>
+      <div class="sum-row sum-total"><span>Total</span><span data-sum-total></span></div>
+      <a href="/cart" class="small">Edit cart</a>
+    </aside>
+  </div>
+</section>
+<%- include('partials/foot') %>

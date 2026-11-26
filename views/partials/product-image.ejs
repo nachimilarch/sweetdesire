@@ -1,0 +1,10 @@
+<% if (p.image) { %>
+  <img src="/images/products/<%= p.image %>?v=3" alt="<%= p.name %>" loading="lazy">
+  <% if (p.image2 && typeof hover !== 'undefined') { %><img class="img-2" src="/images/products/<%= p.image2 %>?v=2" alt="" loading="lazy"><% } %>
+<% } else { %>
+  <div class="placeholder" role="img" aria-label="<%= p.name %>, photo coming soon">
+    <%- include('mandala', { cls: 'ph-mandala' }) %>
+    <span class="script"><%= p.name %></span>
+    <small>Photo coming soon</small>
+  </div>
+<% } %>

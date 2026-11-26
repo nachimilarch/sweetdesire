@@ -1,0 +1,11 @@
+<%- include('partials/policy-head', { eyebrow: 'We would love to hear from you' }) %>
+<p>For orders, gifting, bulk enquiries or help with something you have bought, the quickest way to reach us is WhatsApp.</p>
+<%- include('partials/seller') %>
+<ul class="seller">
+  <li><strong>Website:</strong> <a href="https://<%= SITE.website %>"><%= SITE.website %></a></li>
+  <li><strong>Instagram:</strong> <a href="https://instagram.com/<%= SITE.instagram %>" target="_blank" rel="noopener">@<%= SITE.instagram %></a></li>
+</ul>
+<p><a class="btn btn-wa" href="<%= waLink('Hello Sweet Desire, I need help with an order.') %>" target="_blank" rel="noopener">Message us on WhatsApp</a></p>
+<h2>Help with an order</h2>
+<p>Please keep your order number handy. It starts with SD and appears on your order confirmation page. We aim to reply within one working day.</p>
+<%- include('partials/policy-foot') %>

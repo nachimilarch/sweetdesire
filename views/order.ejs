@@ -1,0 +1,70 @@
+<%- include('partials/head') %>
+<%
+  var statusText = {
+    paid: ['Payment received', 'Thank you! Your payment was successful and your order is confirmed. We will start a fresh batch for you.'],
+    pending_confirmation: ['Order placed', 'Thank you! We have your order. Please send it to us on WhatsApp so we can confirm the batch date, delivery and payment.'],
+    awaiting_payment: ['Payment not confirmed yet', 'We have not received a confirmed payment for this order. If money left your account, this page updates once the bank confirms it. Otherwise, you can confirm the order on WhatsApp.'],
+    payment_failed: ['Payment not completed', 'The payment did not go through. Please confirm the order on WhatsApp and we will help you complete it.'],
+    payment_cancelled: ['Payment cancelled', 'You cancelled the payment. Your order is saved, so you can confirm it on WhatsApp instead.'],
+  }[order.status] || ['Order', ''];
+  var ok = order.status === 'paid' || order.status === 'pending_confirmation';
+  if (order.stage && order.stage !== 'confirmed') { statusText = { preparing: ['Being prepared', 'We are making your order fresh.'], dispatched: ['On its way', 'Your order has been dispatched.'], delivered: ['Delivered', 'We hope you enjoy every bite.'], cancelled: ['Order cancelled', 'This order has been cancelled.'] }[order.stage]; }
+  var celebrate = ok && !order.stage || order.stage === 'confirmed';
+%>
+<section class="section">
+  <div class="wrap narrow">
+    <canvas class="confetti" data-confetti="<%= placed || celebrate ? 1 : 0 %>" aria-hidden="true"></canvas>
+    <div class="confirm <%= ok ? 'confirm-ok' : 'confirm-warn' %>">
+      <img src="/images/seal.png" alt="" class="confirm-seal">
+      <p class="eyebrow">Order <%= order.id %></p>
+      <h1 class="script"><%= statusText[0] %></h1>
+      <p><%= statusText[1] %></p>
+      <% if (!order.stage) { %><a class="btn btn-wa" href="<%= waLink(waText) %>" target="_blank" rel="noopener">Send order on WhatsApp</a><% } else { %><a class="btn btn-wa" href="<%= waLink('Hello Sweet Desire, I have a question about order ' + order.id + '.') %>" target="_blank" rel="noopener">Ask about this order</a><% } %>
+    </div>
+
+    <% if (order.stage) { var reached = order.stage === 'cancelled' ? -1 : STAGES.indexOf(order.stage); %>
+    <div class="order-box">
+      <h3>Order progress</h3>
+      <% if (order.stage === 'cancelled') { %>
+        <p>This order was cancelled. If you paid online, the refund goes back to your original payment method within 5 to 7 working days.</p>
+      <% } else { %>
+      <ol class="timeline">
+        <% STAGES.forEach(function (s, i) { var h = (order.history || []).find(function (e) { return e.event === s; }); %>
+          <li class="<%= i <= reached ? 'done' : '' %> <%= i === reached ? 'now' : '' %>">
+            <strong><%= STAGE_LABELS[s] %></strong>
+            <% if (h) { %><span><%= new Date(h.at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Kolkata' }) %></span><% } %>
+            <% if (s === 'dispatched' && order.tracking && i <= reached) { %>
+              <span><%= [order.tracking.courier, order.tracking.number].filter(Boolean).join(' · ') %>
+              <% if (order.tracking.url) { %> &middot; <a href="<%= order.tracking.url %>" target="_blank" rel="noopener">Track parcel</a><% } %></span>
+            <% } %>
+          </li>
+        <% }) %>
+      </ol>
+      <% } %>
+      <% if (order.stage === 'delivered') { %>
+        <p class="center"><a class="btn" href="<%= feedbackUrl %>"><%= order.feedback ? 'Update your rating' : 'Rate your order' %></a></p>
+      <% } %>
+    </div>
+    <% } %>
+
+    <div class="order-box">
+      <h3>Order details</h3>
+      <table class="order-table">
+        <% order.items.forEach(function (i) { %>
+          <tr><td><%= i.name %> <span class="muted">(<%= i.weight %>) &times; <%= i.qty %></span></td><td class="r"><%= inr(i.lineTotal) %></td></tr>
+        <% }) %>
+        <tr><td>Subtotal</td><td class="r"><%= inr(order.subtotal) %></td></tr>
+        <tr><td>Delivery</td><td class="r"><%= order.delivery ? inr(order.delivery) : 'Free' %></td></tr>
+        <tr class="total"><td>Total</td><td class="r"><%= inr(order.total) %></td></tr>
+      </table>
+      <div class="order-meta">
+        <div><h4>Deliver to</h4><p><%= order.customer.name %><br><%= order.customer.address %><br><%= order.customer.city %>, <%= order.customer.state %> <%= order.customer.pincode %><br><%= order.customer.phone %></p></div>
+        <div><h4>Payment</h4><p><%= order.paymentMethod === 'online' ? 'Online (Cashfree)' : 'Confirm on WhatsApp' %>
+          <% if (order.status === 'paid') { %><br>Paid<% } %></p></div>
+      </div>
+    </div>
+    <div class="center"><a href="/shop" class="btn btn-outline">Continue shopping</a></div>
+  </div>
+</section>
+<% if (ok) { %><script>try { localStorage.removeItem('sd_cart'); } catch (e) {}</script><% } %>
+<%- include('partials/foot') %>

@@ -1,0 +1,29 @@
+<%- include('partials/head') %>
+<section class="section admin"><div class="wrap">
+  <h1>Orders</h1>
+  <p class="muted small">Notifications: email <strong><%= channels.email ? 'on' : 'off' %></strong>, WhatsApp <strong><%= channels.whatsapp ? 'on' : 'off' %></strong></p>
+  <div class="chips">
+    <a class="chip <%= filter === 'open' ? 'active' : '' %>" href="/admin">To do (<%= counts.open %>)</a>
+    <a class="chip <%= filter === 'all' ? 'active' : '' %>" href="/admin?show=all">All (<%= counts.all %>)</a>
+    <a class="chip <%= filter === 'feedback' ? 'active' : '' %>" href="/admin?show=feedback">Feedback (<%= counts.feedback %>)</a>
+  </div>
+  <% if (!orders.length) { %><p class="muted">Nothing here yet.</p><% } else { %>
+  <div class="table-wrap"><table class="admin-table">
+    <thead><tr><th>Order</th><th>Placed</th><th>Customer</th><th>Total</th><th>Payment</th><th>Stage</th><% if (filter === 'feedback') { %><th>Feedback</th><% } %></tr></thead>
+    <tbody>
+    <% orders.forEach(function (o) { %>
+      <tr>
+        <td><a href="/admin/order/<%= o.id %>"><%= o.id %></a></td>
+        <td><%= new Date(o.createdAt).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Kolkata' }) %></td>
+        <td><%= o.customer.name %><br><span class="muted"><%= o.customer.city %></span></td>
+        <td><%= inr(o.total) %></td>
+        <td><%= o.status === 'paid' ? 'Paid online' : o.manualPayment ? 'Paid (' + o.manualPayment.method + ')' : o.status === 'pending_confirmation' ? 'To confirm' : o.status.replace('_', ' ') %></td>
+        <td><span class="pill-stage <%= o.stage || 'new' %>"><%= o.stage ? STAGE_LABELS[o.stage] : 'New' %></span></td>
+        <% if (filter === 'feedback') { %><td><%= '★'.repeat(o.feedback.rating) %> <%= o.feedback.comment %></td><% } %>
+      </tr>
+    <% }) %>
+    </tbody>
+  </table></div>
+  <% } %>
+</div></section>
+<%- include('partials/foot') %>

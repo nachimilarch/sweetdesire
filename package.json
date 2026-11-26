@@ -1,0 +1,21 @@
+{
+  "name": "sweetdesire-store",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sweet Desire sample e-commerce store (localhost) with CCAvenue payment flow",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "compression": "^1.8.2",
+    "dotenv": "^16.6.1",
+    "ejs": "^3.1.10",
+    "express": "^4.22.3",
+    "nodemailer": "^10.3.1"
+  }
+}

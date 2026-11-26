@@ -1,0 +1,47 @@
+<%- include('partials/head') %>
+<section class="page-hero page-hero-photo" style="--scene: url('/images/scenes/gifting.jpg')">
+  <%- include('partials/mandala', { cls: 'page-mandala' }) %>
+  <div class="wrap"><p class="eyebrow eyebrow-light">Share the taste of home</p><h1>Gifting &amp; Bulk Orders</h1></div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="services">
+      <div class="service"><h3>Corporate Gifting</h3><p>Thoughtful homemade hampers for clients, teams and festive occasions.</p></div>
+      <div class="service"><h3>Custom Gift Boxes</h3><p>Pick your sweets and namkeen. We pack them beautifully with your message.</p></div>
+      <div class="service"><h3>Bulk Orders</h3><p>Weddings, events and festivals. Fresh batches made to order.</p></div>
+    </div>
+  </div>
+</section>
+<section class="section section-cream">
+  <div class="wrap split">
+    <div class="split-media"><img src="/images/scenes/gifting.jpg" alt="A red gift hamper of homemade laddus and namkeen with diyas and marigolds" loading="lazy"></div>
+    <div>
+      <p class="eyebrow">How it works</p>
+      <h2>Four simple steps</h2>
+      <ol class="steps">
+        <li><strong>Choose your items</strong>Browse the collection and shortlist favourites.</li>
+        <li><strong>WhatsApp your list and date</strong>Tell us quantities, occasion and delivery date.</li>
+        <li><strong>We confirm and make it fresh</strong>You get a quote; we prepare a fresh batch.</li>
+        <li><strong>Delivered with love</strong>Packed beautifully, with your message.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap narrow">
+    <div class="section-head"><h2>Request a quote</h2><p class="muted">Fill this in and it opens WhatsApp with your request ready to send.</p></div>
+    <form class="checkout-form" data-quote-form data-phone="<%= SITE.phoneIntl %>">
+      <div class="form-grid">
+        <label>Your name<input name="name" required></label>
+        <label>Company (optional)<input name="company"></label>
+        <label>Occasion<select name="occasion"><option>Corporate gifting</option><option>Custom gift boxes</option><option>Wedding</option><option>Festival</option><option>Other event</option></select></label>
+        <label>Number of boxes / quantity<input name="qty" inputmode="numeric"></label>
+        <label>Needed by<input name="date" type="date"></label>
+        <label>Budget per box (optional)<input name="budget" placeholder="e.g. 500"></label>
+        <label class="span-2">What would you like included?<textarea name="items" rows="3" placeholder="e.g. Dry Fruit Laddu, Thekua, Namakpare"></textarea></label>
+      </div>
+      <button class="btn btn-wa btn-lg btn-block" type="submit">Send request on WhatsApp</button>
+    </form>
+  </div>
+</section>
+<%- include('partials/foot') %>

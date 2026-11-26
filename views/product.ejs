@@ -1,0 +1,63 @@
+<%- include('partials/head', { bodyClass: 'pdp-page' }) %>
+<section class="section">
+  <div class="wrap">
+    <nav class="crumbs"><a href="/">Home</a> / <a href="/shop?category=<%= category.slug %>"><%= category.name %></a> / <span><%= product.name %></span></nav>
+    <div class="pdp">
+      <div class="pdp-gallery">
+        <div class="pdp-media" data-zoom><%- include('partials/product-image', { p: product }) %></div>
+        <% if (product.image2) { %>
+          <div class="thumbs">
+            <button type="button" class="thumb on" data-thumb="/images/products/<%= product.image %>?v=2" aria-label="View photo 1"><img src="/images/products/<%= product.image %>?v=2" alt=""></button>
+            <button type="button" class="thumb" data-thumb="/images/products/<%= product.image2 %>?v=2" aria-label="View photo 2"><img src="/images/products/<%= product.image2 %>?v=2" alt=""></button>
+          </div>
+        <% } %>
+      </div>
+      <div class="pdp-info" data-pdp data-slug="<%= product.slug %>">
+        <span class="tag"><%= product.tag %></span>
+        <h1><%= product.name %></h1>
+        <p class="pdp-price"><span data-pdp-price><%= inr(product.options[0].price) %></span> <small data-pdp-weight>for <%= product.options[0].label %></small></p>
+        <p class="lead-dark"><%= product.description %></p>
+
+        <fieldset class="weights">
+          <legend>Choose weight</legend>
+          <% product.options.forEach(function (o) { %>
+            <label class="weight">
+              <input type="radio" name="weight" value="<%= o.index %>" data-price="<%= inr(o.price) %>" data-label="<%= o.label %>" <%= o.index === 0 ? 'checked' : '' %>>
+              <span><strong><%= o.label %></strong><em><%= inr(o.price) %></em></span>
+            </label>
+          <% }) %>
+        </fieldset>
+
+        <div class="buy-row">
+          <div class="qty" data-qty>
+            <button type="button" data-qty-dec aria-label="Decrease quantity">&minus;</button>
+            <input type="number" value="1" min="1" max="50" aria-label="Quantity" data-qty-input>
+            <button type="button" data-qty-inc aria-label="Increase quantity">+</button>
+          </div>
+          <button class="btn btn-lg" data-pdp-add data-magnetic>Add to cart</button>
+        </div>
+        <a class="btn btn-wa btn-block" target="_blank" rel="noopener" data-pdp-wa
+           href="<%= waLink('Hello Sweet Desire, I would like to order ' + product.name + ' (' + product.options[0].label + ') x 1.') %>">Order on WhatsApp</a>
+
+        <ul class="assurances">
+          <li>Made fresh in small batches after you order</li>
+          <li>No added colour, no preservatives</li>
+          <li>Free delivery on orders above <%= inr(shipping.FREE_DELIVERY_ABOVE) %></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<% if (related.length) { %>
+<section class="section section-cream">
+  <div class="wrap">
+    <div class="section-head"><h2 class="script">You may also like</h2></div>
+    <div class="grid"><% related.forEach(function (p) { %><%- include('partials/product-card', { p: p }) %><% }) %></div>
+  </div>
+</section>
+<% } %>
+<div class="buy-bar" data-buy-bar>
+  <div><strong><%= product.name %></strong><span data-bar-price><%= inr(product.options[0].price) %> &middot; <%= product.options[0].label %></span></div>
+  <button class="btn" data-bar-add>Add to cart</button>
+</div>
+<%- include('partials/foot') %>

@@ -1,0 +1,59 @@
+<%- include('partials/head') %>
+<section class="section admin"><div class="wrap">
+  <p><a href="/admin">&larr; All orders</a></p>
+  <h1>Order <%= order.id %></h1>
+  <% if (saved) { %><p class="saved">Saved. The latest notification results are in the history below.</p><% } %>
+  <div class="admin-grid">
+    <div class="order-box">
+      <h3>Items</h3>
+      <table class="order-table">
+        <% order.items.forEach(function (i) { %><tr><td><%= i.name %> <span class="muted">(<%= i.weight %>) &times; <%= i.qty %></span></td><td class="r"><%= inr(i.lineTotal) %></td></tr><% }) %>
+        <tr><td>Delivery</td><td class="r"><%= order.delivery ? inr(order.delivery) : 'Free' %></td></tr>
+        <tr class="total"><td>Total</td><td class="r"><%= inr(order.total) %></td></tr>
+      </table>
+      <h3>Customer</h3>
+      <p><%= order.customer.name %><br><a href="tel:+91<%= order.customer.phone %>">+91 <%= order.customer.phone %></a> &middot; <a href="mailto:<%= order.customer.email %>"><%= order.customer.email %></a><br>
+        <%= order.customer.address %>, <%= order.customer.city %>, <%= order.customer.state %> <%= order.customer.pincode %></p>
+      <% if (order.customer.notes) { %><p><strong>Notes:</strong> <%= order.customer.notes %></p><% } %>
+      <p><a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="https://wa.me/91<%= order.customer.phone %>">WhatsApp customer</a> <a class="btn btn-outline btn-sm" target="_blank" href="<%= customerUrl %>">Customer's order page</a></p>
+      <% if (order.feedback) { %><h3>Feedback</h3><p><%= '★'.repeat(order.feedback.rating) %><%= '☆'.repeat(5 - order.feedback.rating) %><br><%= order.feedback.comment %></p><% } %>
+    </div>
+    <div class="order-box">
+      <h3>Payment</h3>
+      <p><%= order.status === 'paid' ? 'Paid online through Cashfree' : order.manualPayment ? 'Payment received (' + order.manualPayment.method + ')' : order.status === 'pending_confirmation' ? 'Not paid yet: confirm on WhatsApp' : 'Online payment not completed (' + order.status.replace('_', ' ') + ')' %></p>
+      <% if (order.status !== 'paid' && !order.manualPayment) { %>
+        <form method="post" class="admin-row"><input type="hidden" name="action" value="mark-paid">
+          <select name="method" aria-label="Payment method"><option>UPI</option><option>Bank transfer</option><option>Cash</option><option>Other</option></select>
+          <button class="btn btn-sm">Mark payment received</button></form>
+      <% } %>
+
+      <h3>Update stage</h3>
+      <p class="muted small">Each update emails<%= channels.whatsapp ? ' and WhatsApps' : '' %> the customer. "Being prepared" is email only.</p>
+      <% var done = (order.history || []).map(function (h) { return h.event; }); %>
+      <% if (order.stage !== 'cancelled' && order.stage !== 'delivered') { %>
+        <% if (!order.stage) { %><form method="post"><input type="hidden" name="action" value="confirmed"><button class="btn btn-block">Confirm order</button></form><% } %>
+        <% if (order.stage === 'confirmed') { %><form method="post"><input type="hidden" name="action" value="preparing"><button class="btn btn-block">Mark as being prepared</button></form><% } %>
+        <% if (order.stage === 'confirmed' || order.stage === 'preparing') { %>
+          <form method="post" class="dispatch-form"><input type="hidden" name="action" value="dispatched">
+            <label>Courier<input name="courier" placeholder="e.g. Delhivery"></label>
+            <label>Tracking number<input name="number"></label>
+            <label>Tracking link (https)<input name="url" type="url" placeholder="https://"></label>
+            <button class="btn btn-block">Mark as dispatched</button></form>
+        <% } %>
+        <% if (order.stage === 'dispatched') { %><form method="post"><input type="hidden" name="action" value="delivered"><button class="btn btn-block">Mark as delivered and ask for feedback</button></form><% } %>
+        <form method="post" onsubmit="return confirm('Cancel this order and tell the customer?')"><input type="hidden" name="action" value="cancelled"><button class="btn btn-outline btn-block">Cancel order</button></form>
+      <% } else { %><p>This order is <strong><%= STAGE_LABELS[order.stage] %></strong>.</p><% } %>
+      <% if (order.status === 'paid' && order.stage === 'cancelled') { %><p class="muted small">Refund the payment from your Cashfree dashboard.</p><% } %>
+
+      <h3>History</h3>
+      <ul class="history">
+        <li>Placed <%= new Date(order.createdAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) %></li>
+        <% (order.history || []).forEach(function (h) { %>
+          <li><%= h.event === 'received' ? 'Order received' : STAGE_LABELS[h.event] %>, <%= new Date(h.at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) %>
+            <% if (h.sent) { %><span class="muted">(<%= Object.keys(h.sent).map(function (c) { return c + ' ' + h.sent[c]; }).join(', ') %>)</span><% } %></li>
+        <% }) %>
+      </ul>
+    </div>
+  </div>
+</div></section>
+<%- include('partials/foot') %>

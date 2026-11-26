@@ -1,0 +1,9 @@
+<svg class="mandala <%= typeof cls !== 'undefined' ? cls : '' %>" viewBox="-300 -300 600 600" fill="none" stroke="currentColor" aria-hidden="true">
+  <circle r="292" stroke-width="1"/><circle r="284" stroke-width=".5"/><circle r="206" stroke-width=".8"/><circle r="130" stroke-width=".6"/>
+  <% for (var i = 0; i < 36; i++) { var a = i * 10; %>
+    <g transform="rotate(<%= a %>)"><path d="M0 -206 C 18 -232 18 -262 0 -282 C -18 -262 -18 -232 0 -206Z" stroke-width=".8"/><circle cy="-288" r="1.8" fill="currentColor" stroke="none"/></g>
+  <% } %>
+  <% for (var j = 0; j < 24; j++) { var b = j * 15 + 7.5; %>
+    <g transform="rotate(<%= b %>)"><path d="M0 -130 C 26 -152 26 -182 0 -204 C -26 -182 -26 -152 0 -130Z" stroke-width=".7"/><path d="M0 -142 C 12 -156 12 -176 0 -190 C -12 -176 -12 -156 0 -142Z" stroke-width=".4"/></g>
+  <% } %>
+</svg>

@@ -1,0 +1,134 @@
+<%- include('partials/head', { bodyClass: 'home' }) %>
+<section class="hero" data-hero>
+  <canvas class="dust" data-dust aria-hidden="true"></canvas>
+  <div class="hero-frame" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow eyebrow-light hero-in" style="--d:.1s">Homemade sweets &amp; namkeen</p>
+      <h1>
+        <span class="script foil hero-in" style="--d:.25s">Taste of Home</span>
+        <span class="hero-line"><span class="hero-rise" style="--d:.45s">Sweets the way they</span></span>
+        <span class="hero-line"><span class="hero-rise" style="--d:.6s">were made at home.</span></span>
+      </h1>
+      <p class="lead hero-in" style="--d:.85s">Small, fresh batches of laddus, thekua and namkeen, made with pure ghee, jaggery, nuts and seeds. No added colour. No preservatives.</p>
+      <div class="hero-actions hero-in" style="--d:1s">
+        <a href="/shop" class="btn btn-foil btn-lg" data-magnetic>Shop the collection</a>
+        <a href="/gifting" class="btn btn-ghost btn-lg" data-magnetic>Gifting</a>
+      </div>
+    </div>
+    <div class="hero-stage" data-stage>
+      <div class="stage-mandala" data-depth="6"><%- include('partials/mandala') %></div>
+      <div class="stage-plate" data-depth="14"><img src="/images/cut/dry-fruit-laddu.webp?v=2" alt="Dry fruit laddus on a brass plate"></div>
+      <img class="float f1" data-depth="34" src="/images/cut/flaxseed-pops-pack.webp?v=2" alt="" aria-hidden="true">
+      <img class="float f2" data-depth="-26" src="/images/cut/thekua.webp?v=2" alt="" aria-hidden="true">
+      <img class="float f3" data-depth="44" src="/images/cut/shakarpare-pack.webp?v=2" alt="" aria-hidden="true">
+    </div>
+  </div>
+  <a href="#collections" class="scroll-cue" aria-label="Scroll down"><span></span></a>
+</section>
+
+<div class="ribbon" aria-hidden="true"><div class="ribbon-track">
+  <% for (var r = 0; r < 4; r++) { %><span>Made at Home</span><i></i><span>No Preservatives</span><i></i><span>Pure Ingredients</span><i></i><span>Authentic Recipes</span><i></i><% } %>
+</div></div>
+
+<section class="section collections" id="collections">
+  <div class="wrap">
+    <div class="section-head reveal"><p class="eyebrow">The collection</p><h2>Three ways to taste home</h2></div>
+    <div class="panels">
+      <a href="/shop?category=sweets" class="panel reveal">
+        <img src="/images/cut/besan-laddu.webp?v=2" alt="" class="panel-img">
+        <div class="panel-copy"><span class="panel-n">01</span><h3 class="script">Sweets</h3><p>Laddus, thekua and pares</p><span class="panel-go">Explore 13 sweets</span></div>
+      </a>
+      <a href="/shop?category=namkeen" class="panel reveal" style="--rd:.1s">
+        <img src="/images/cut/mini-kachori.webp?v=2" alt="" class="panel-img">
+        <div class="panel-copy"><span class="panel-n">02</span><h3 class="script">Namkeen</h3><p>Crunchy, savoury, made fresh</p><span class="panel-go">Explore 8 namkeen</span></div>
+      </a>
+      <a href="/shop?category=healthy-bites" class="panel reveal" style="--rd:.2s">
+        <img src="/images/cut/flaxseed-pops-pack.webp?v=2" alt="" class="panel-img panel-pack">
+        <div class="panel-copy"><span class="panel-n">03</span><h3 class="script">Healthy Bites</h3><p>Crunch with care</p><span class="panel-go">Explore 6 bites</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section section-ivory bestsellers">
+  <div class="wrap">
+    <div class="section-head section-head-row reveal">
+      <div><p class="eyebrow">Kitchen favourites</p><h2>Bestsellers</h2></div>
+      <div class="rail-nav"><button data-rail-prev aria-label="Previous">&larr;</button><button data-rail-next aria-label="Next">&rarr;</button></div>
+    </div>
+  </div>
+  <div class="rail" data-rail>
+    <% featured.forEach(function (p) { %><%- include('partials/product-card', { p: p }) %><% }) %>
+  </div>
+</section>
+
+<section class="stats" data-stats>
+  <div class="wrap stats-grid">
+    <div class="reveal"><strong data-count="4">0</strong><span>years from one home kitchen</span></div>
+    <div class="reveal" style="--rd:.1s"><strong data-count="27">0</strong><span>recipes, handed down</span></div>
+    <div class="reveal" style="--rd:.2s"><strong data-count="0" data-static>0</strong><span>added colour</span></div>
+    <div class="reveal" style="--rd:.3s"><strong data-count="0" data-static>0</strong><span>preservatives</span></div>
+  </div>
+</section>
+
+<section class="story" data-story>
+  <div class="wrap story-grid">
+    <div class="story-sticky">
+      <div class="story-frame">
+        <img class="on" data-story-img src="/images/scenes/pantry.jpg" alt="Ghee, jaggery, nuts, seeds and spices laid out on a red cloth">
+        <img data-story-img src="/images/scenes/kitchen.jpg" alt="Laddus being rolled by hand in a home kitchen" loading="lazy">
+        <img data-story-img src="/images/products/besan-laddu-2.jpg?v=2" alt="Besan laddus, foil-wrapped in a Sweet Desire box" loading="lazy">
+      </div>
+    </div>
+    <div class="story-steps">
+      <article data-story-step class="on"><span>01</span><h3>Pure ingredients</h3><p>Ghee, jaggery, nuts and seeds. The same pantry a home kitchen trusts, with nothing added that you could not name.</p></article>
+      <article data-story-step><span>02</span><h3>Small, fresh batches</h3><p>Every laddu, thekua and namkeen is made in small batches using traditional recipes, handed down and never shortcut.</p></article>
+      <article data-story-step><span>03</span><h3>Packed with care</h3><p>Laddus are foil-wrapped to stay fresh, then packed and sent to your door with the taste of home intact.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section pantry">
+  <div class="wrap">
+    <div class="section-head reveal"><p class="eyebrow">In our pantry</p><h2>Only what belongs</h2></div>
+    <div class="pantry-grid">
+      <div class="reveal"><svg viewBox="0 0 64 64"><path d="M20 14h24v6l4 6v26a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4V26l4-6v-6Z"/><path d="M18 34h28M20 14c0-4 24-4 24 0"/></svg><h4>Pure ghee</h4></div>
+      <div class="reveal" style="--rd:.08s"><svg viewBox="0 0 64 64"><path d="M12 24 32 12l20 12v18L32 54 12 42V24Z"/><path d="M12 24l20 12 20-12M32 36v18"/></svg><h4>Jaggery</h4></div>
+      <div class="reveal" style="--rd:.16s"><svg viewBox="0 0 64 64"><path d="M32 8c12 10 18 22 18 30a18 18 0 0 1-36 0c0-8 6-20 18-30Z"/><path d="M32 16v36M26 30l6 6M38 30l-6 6M25 41l7 6M39 41l-7 6"/></svg><h4>Almonds</h4></div>
+      <div class="reveal" style="--rd:.24s"><svg viewBox="0 0 64 64"><path d="M32 56V22M32 34c-8 0-14-6-14-14 8 0 14 6 14 14ZM32 28c8 0 14-6 14-14-8 0-14 6-14 14ZM32 46c-7 0-12-5-12-12 7 0 12 5 12 12ZM32 42c7 0 12-5 12-12-7 0-12 5-12 12Z"/></svg><h4>Flax &amp; sesame</h4></div>
+      <div class="reveal" style="--rd:.32s"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="22"/><path d="M32 10v44M10 32h44M17 17l30 30M47 17 17 47"/></svg><h4>Whole spices</h4></div>
+    </div>
+  </div>
+</section>
+
+<section class="section faq">
+  <div class="wrap narrow">
+    <div class="section-head reveal"><p class="eyebrow">Good to know</p><h2>Questions, answered</h2></div>
+    <div class="faq-list">
+      <% faqs.forEach(function (f) { %>
+        <details class="reveal"><summary><%= f.q %></summary><p><%= f.a %></p></details>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="gift-band">
+  <%- include('partials/mandala', { cls: 'gift-mandala' }) %>
+  <div class="wrap gift-grid">
+    <div class="reveal">
+      <p class="eyebrow eyebrow-light">Share the taste of home</p>
+      <h2>Gifts people actually remember</h2>
+      <p>Thoughtful homemade hampers for clients, teams, weddings and festivals. Pick your sweets and namkeen, and we pack them beautifully with your message.</p>
+      <div class="hero-actions">
+        <a href="/gifting" class="btn btn-foil btn-lg" data-magnetic>Plan a gift order</a>
+        <a href="<%= waLink('Hello Sweet Desire, I would like a quote for gifting / bulk order.') %>" class="btn btn-ghost btn-lg" target="_blank" rel="noopener">WhatsApp for a quote</a>
+      </div>
+    </div>
+    <div class="gift-stack reveal" data-parallax>
+      <img src="/images/cut/gond-badam-box.webp?v=2" alt="Gond Badam Laddu box" class="g1">
+      <img src="/images/cut/thekua-box.webp?v=2" alt="Thekua gift box" class="g2">
+    </div>
+  </div>
+</section>
+<%- include('partials/foot') %>

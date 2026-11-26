@@ -1,0 +1,9 @@
+<ul class="seller">
+  <li><strong>Business:</strong> <%= BUSINESS.legalName || SITE.name %></li>
+  <% if (BUSINESS.address) { %><li><strong>Address:</strong> <%= BUSINESS.address %></li><% } %>
+  <li><strong>Phone and WhatsApp:</strong> <a href="tel:+<%= SITE.phoneIntl %>"><%= SITE.phoneDisplay %></a></li>
+  <% if (BUSINESS.email) { %><li><strong>Email:</strong> <a href="mailto:<%= BUSINESS.email %>"><%= BUSINESS.email %></a></li><% } %>
+  <% if (BUSINESS.fssai) { %><li><strong>FSSAI licence:</strong> <%= BUSINESS.fssai %></li><% } %>
+  <% if (BUSINESS.gstin) { %><li><strong>GSTIN:</strong> <%= BUSINESS.gstin %></li><% } %>
+  <% if (BUSINESS.grievanceOfficer) { %><li><strong>Grievance officer:</strong> <%= BUSINESS.grievanceOfficer %></li><% } %>
+</ul>

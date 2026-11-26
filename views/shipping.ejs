@@ -1,0 +1,14 @@
+<%- include('partials/policy-head', { eyebrow: 'Our policies' }) %>
+<h2>Where we deliver</h2>
+<p>We deliver across India, subject to our courier partners serving your PIN code. If we cannot reach your address, we will contact you and refund any payment in full.</p>
+<h2>Delivery charges</h2>
+<p>Delivery is <%= inr(shipping.DELIVERY_FEE) %> per order, and free on orders of <%= inr(shipping.FREE_DELIVERY_ABOVE) %> or more. The charge is shown at checkout before you pay. Bulk and corporate orders are quoted separately.</p>
+<h2>How long it takes</h2>
+<p>We make items fresh, so we normally dispatch within 2 to 4 working days of confirming your order. Delivery then usually takes 2 to 7 working days, depending on your location. Festive periods and bulk orders can take longer, and we will tell you if we expect a delay.</p>
+<h2>Tracking your order</h2>
+<p>We will share dispatch details on WhatsApp or by phone. Please message us with your order number if you would like an update.</p>
+<h2>Receiving your order</h2>
+<p>Please check the package on arrival. If anything is damaged, wrong or missing, follow our <a href="/refund-policy">Refund &amp; Returns Policy</a> within 24 hours of delivery.</p>
+<h2>Contact</h2>
+<%- include('partials/seller') %>
+<%- include('partials/policy-foot') %>

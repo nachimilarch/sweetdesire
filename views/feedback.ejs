@@ -1,0 +1,27 @@
+<%- include('partials/head') %>
+<section class="section"><div class="wrap narrow">
+  <div class="confirm confirm-ok">
+    <p class="eyebrow">Order <%= order.id %></p>
+    <% if (saved) { %>
+      <h1 class="script">Thank you</h1>
+      <p>Your feedback means a lot to our small kitchen. We read every note.</p>
+      <a class="btn" href="/shop">Back to the shop</a>
+    <% } else { %>
+      <h1 class="script">How was it?</h1>
+      <p>Tell us how your <%= order.items.map(function (i) { return i.name; }).slice(0, 3).join(', ') %> tasted.</p>
+      <% if (typeof error !== 'undefined') { %><div class="alert"><%= error %></div><% } %>
+      <form method="post" action="/feedback/<%= order.id %>?k=<%= k %>" class="feedback-form">
+        <fieldset class="stars">
+          <legend class="sr">Rating</legend>
+          <% for (var r = 5; r >= 1; r--) { %>
+            <input type="radio" id="r<%= r %>" name="rating" value="<%= r %>" <%= order.feedback && order.feedback.rating === r ? 'checked' : '' %> required>
+            <label for="r<%= r %>" title="<%= r %> star<%= r > 1 ? 's' : '' %>"><svg viewBox="0 0 24 24" width="38" height="38"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><span class="sr"><%= r %> stars</span></label>
+          <% } %>
+        </fieldset>
+        <label class="fb-comment">Anything you would like to tell us? (optional)<textarea name="comment" rows="4"><%= order.feedback ? order.feedback.comment : '' %></textarea></label>
+        <button class="btn btn-lg btn-block" type="submit">Send feedback</button>
+      </form>
+    <% } %>
+  </div>
+</div></section>
+<%- include('partials/foot') %>

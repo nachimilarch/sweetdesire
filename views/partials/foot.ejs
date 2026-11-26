@@ -1,0 +1,53 @@
+</main>
+<footer class="site-footer">
+  <%- include('mandala', { cls: 'footer-mandala' }) %>
+  <div class="wrap footer-sign"><p class="script">Because every bite is made with love.</p></div>
+  <div class="wrap footer-grid">
+    <div>
+      <img src="/images/logo.png" alt="Sweet Desire" class="footer-logo">
+      <p class="muted-light">Sweets the way they were made at home. MSME registered, food manufacturing licence, trademarked.</p>
+    </div>
+    <div>
+      <h4>Shop</h4>
+      <% CATEGORIES.forEach(function (c) { %><a href="/shop?category=<%= c.slug %>"><%= c.name %></a><% }) %>
+      <a href="/gifting">Gifting &amp; Bulk Orders</a>
+    </div>
+    <div>
+      <h4>Policies</h4>
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact Us</a>
+      <a href="/terms">Terms &amp; Conditions</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/refund-policy">Refund &amp; Returns</a>
+      <a href="/shipping-policy">Shipping &amp; Delivery</a>
+    </div>
+    <div>
+      <h4>Get in touch</h4>
+      <a href="<%= waLink('Hello Sweet Desire, I would like to place an order.') %>" target="_blank" rel="noopener">WhatsApp <%= SITE.phoneDisplay %></a>
+      <a href="tel:+<%= SITE.phoneIntl %>">Call <%= SITE.phoneDisplay %></a>
+      <a href="https://<%= SITE.website %>" target="_blank" rel="noopener"><%= SITE.website %></a>
+      <a href="https://instagram.com/<%= SITE.instagram %>" target="_blank" rel="noopener">Instagram @<%= SITE.instagram %></a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom"><span>&copy; <%= new Date().getFullYear() %> Sweet Desire &middot; Taste of Home</span><span>Secure payments by Cashfree</span></div>
+</footer>
+<a class="wa-float" href="<%= waLink('Hello Sweet Desire, I would like to place an order.') %>" target="_blank" rel="noopener" aria-label="Order on WhatsApp">
+  <svg viewBox="0 0 32 32" width="26" height="26" fill="currentColor"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2a13.2 13.2 0 0 0 6.6 1.8c7.2 0 13-5.7 13-12.8S23.2 3 16 3Zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.2-3.8 1.2 1.2-3.7-.3-.4a10.5 10.5 0 0 1-1.7-5.8C5.1 9.9 10 5.3 16 5.3S26.9 10 26.9 15.8 22 26.4 16 26.4Zm6-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.1 1.4 3.4c.2.2 2.3 3.5 5.6 4.9 2.8 1.1 3.3.9 3.9.8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z"/></svg>
+</a>
+<div class="drawer-scrim" data-drawer-close></div>
+<aside class="drawer" data-drawer aria-label="Your cart" aria-hidden="true">
+  <div class="drawer-head"><h3>Your cart</h3><button class="drawer-x" data-drawer-close aria-label="Close cart">&times;</button></div>
+  <div class="ship-meter"><p data-ship-text></p><div><span data-ship-bar></span></div></div>
+  <div class="drawer-lines" data-drawer-lines></div>
+  <div class="drawer-foot">
+    <div class="sum-row sum-total"><span>Subtotal</span><span data-drawer-subtotal></span></div>
+    <a href="/checkout" class="btn btn-lg btn-block">Checkout</a>
+    <a href="/cart" class="drawer-link">View full cart</a>
+  </div>
+</aside>
+<div class="toast" data-toast role="status" aria-live="polite"></div>
+<script>window.CATALOG = <%- JSON.stringify(clientCatalog) %>; window.SHIPPING = <%- JSON.stringify(shipping) %>; window.WA_PHONE = '<%= SITE.phoneIntl %>';</script>
+<script src="/js/cart.js?v=25"></script>
+<script src="/js/site.js?v=25"></script>
+</body>
+</html>

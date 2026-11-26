@@ -1,0 +1,16 @@
+<%- include('partials/head') %>
+<section class="section"><div class="wrap narrow center">
+  <h1>Taking you to secure payment</h1>
+  <p>Order <strong><%= order.id %></strong> &middot; <%= inr(order.total) %></p>
+  <p class="muted">Opening Cashfree's secure checkout. If nothing happens, press the button below.</p>
+  <button class="btn btn-lg" type="button" id="pay">Continue to payment</button>
+</div></section>
+<script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
+<script>
+  function pay() {
+    Cashfree({ mode: '<%= payment.env %>' }).checkout({ paymentSessionId: '<%= sessionId %>', redirectTarget: '_self' });
+  }
+  document.getElementById('pay').addEventListener('click', pay);
+  pay();
+</script>
+<%- include('partials/foot') %>

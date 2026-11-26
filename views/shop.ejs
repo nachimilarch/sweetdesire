@@ -1,0 +1,35 @@
+<%- include('partials/head') %>
+<% var heroScene = { sweets: 'festive', namkeen: 'chai', 'healthy-bites': 'healthy' }[category ? category.slug : ''] || 'festive'; %>
+<section class="page-hero page-hero-photo" style="--scene: url('/images/scenes/<%= heroScene %>.jpg')">
+  <%- include('partials/mandala', { cls: 'page-mandala' }) %>
+  <div class="wrap">
+    <p class="eyebrow eyebrow-light"><%= category ? category.tagline : 'Sweets, namkeen and healthy bites' %></p>
+    <h1><%= category ? category.name : 'The Collection' %></h1>
+  </div>
+</section>
+<section class="section shop">
+  <div class="wrap">
+    <div class="toolbar">
+      <div class="chips">
+        <a href="/shop" class="chip <%= !category ? 'active' : '' %>">All</a>
+        <% CATEGORIES.forEach(function (c) { %><a href="/shop?category=<%= c.slug %>" class="chip <%= category && category.slug === c.slug ? 'active' : '' %>"><%= c.name %></a><% }) %>
+      </div>
+      <div class="tools">
+        <label class="search"><span class="sr">Search</span><input type="search" placeholder="Search" data-search></label>
+        <form method="get" class="sort">
+          <% if (category) { %><input type="hidden" name="category" value="<%= category.slug %>"><% } %>
+          <select id="sort" name="sort" aria-label="Sort" onchange="this.form.submit()">
+            <option value="" <%= sort === '' ? 'selected' : '' %>>Featured</option>
+            <option value="price-asc" <%= sort === 'price-asc' ? 'selected' : '' %>>Price: low to high</option>
+            <option value="price-desc" <%= sort === 'price-desc' ? 'selected' : '' %>>Price: high to low</option>
+            <option value="name" <%= sort === 'name' ? 'selected' : '' %>>Name</option>
+          </select>
+        </form>
+      </div>
+    </div>
+    <p class="muted count"><span data-result-count><%= products.length %></span> products</p>
+    <div class="grid"><% products.forEach(function (p) { %><%- include('partials/product-card', { p: p }) %><% }) %></div>
+    <p class="muted center" data-no-results hidden>Nothing matches that search.</p>
+  </div>
+</section>
+<%- include('partials/foot') %>

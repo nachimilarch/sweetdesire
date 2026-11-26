@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payment simulator (test mode)</title><link rel="stylesheet" href="/css/style.css"></head>
+<body class="sim-body">
+<div class="sim">
+  <p class="sim-badge">TEST MODE &middot; LOCAL SIMULATOR</p>
+  <h1>Payment gateway simulator</h1>
+  <p class="muted">This page stands in for Cashfree checkout in local development because no keys are set. It never runs in production.</p>
+  <table class="order-table">
+    <tr><td>Order ID</td><td class="r"><%= order.id %></td></tr>
+    <tr><td>Customer</td><td class="r"><%= order.customer.name %> &middot; <%= order.customer.phone %></td></tr>
+    <tr class="total"><td>Amount</td><td class="r">INR <%= order.total.toFixed(2) %></td></tr>
+  </table>
+  <form method="post" action="/payment/simulator/<%= order.id %>?k=<%= k %>" class="sim-actions">
+    <button class="btn" name="outcome" value="success">Simulate successful payment</button>
+    <button class="btn btn-outline" name="outcome" value="failure">Simulate failed payment</button>
+    <button class="btn btn-outline" name="outcome" value="cancel">Cancel payment</button>
+  </form>
+</div>
+</body></html>
