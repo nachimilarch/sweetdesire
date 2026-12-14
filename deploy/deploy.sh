@@ -12,7 +12,7 @@ RSH="ssh -i $KEY -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=15"
 cd "$(dirname "$0")/.."
 
 rsync -az --delete -e "$RSH" \
-  --exclude node_modules --exclude .env --exclude 'data/orders.json' --exclude .DS_Store --exclude tools --exclude ADMIN-LOGIN.txt --exclude 'data/*.tmp' \
+  --exclude node_modules --exclude .env --exclude 'data/orders.json' --exclude 'data/events.jsonl' --exclude .DS_Store --exclude tools --exclude ADMIN-LOGIN.txt --exclude 'data/*.tmp' \
   ./ "$HOST:/home/ubuntu/sweetdesire/"
 
 $RSH "$HOST" "DOMAIN='$DOMAIN' bash -s" <<'REMOTE'

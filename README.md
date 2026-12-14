@@ -27,6 +27,20 @@ Port can be changed with `PORT=4000 npm start`.
 - Our Story page, mobile responsive layout
 - Orders are stored in `data/orders.json` (sample only, use a real database in production)
 
+## Lead tracking by source
+
+Every ad, post and flyer links to the menu page with its own tag, for example
+`https://sweetdesire.in/menu?src=meta-ad`. Any name works after `?src=`; UTM tags and Google/Meta click IDs are recognised too.
+
+- The source is kept in a first-party cookie (`sd_src`, 30 days) and logged as a visit in `data/events.jsonl`.
+- Every WhatsApp tap is logged with its source, page and product (`POST /t/wa`, sent with `sendBeacon`), and the prefilled message ends with `Ref: SOURCE`.
+- Website orders are saved with `source`.
+- `/admin/leads` shows visitors, WhatsApp taps, website orders and WhatsApp sales per source. Sweet Desire records WhatsApp sales there by hand, using the `Ref:` line in the chat. `/admin/leads.csv` exports every event.
+- Optional: set `GA4_ID` (G-XXXX) and `META_PIXEL_ID` in `.env` to load Google Analytics and the Meta Pixel. WhatsApp taps are sent to both as a lead (`generate_lead` / `Contact`).
+
+A WhatsApp tap is a lead, not a sale: sales from WhatsApp only count once recorded in the admin.
+`data/events.jsonl` is excluded from deploys, like `data/orders.json`.
+
 ## Cashfree payments
 
 `lib/cashfree.js` uses Cashfree's hosted checkout:

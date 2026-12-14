@@ -1,6 +1,7 @@
 <%- include('partials/head') %>
 <section class="section admin"><div class="wrap">
   <h1>Orders</h1>
+  <p><a class="btn btn-outline btn-sm" href="/admin/leads">Leads by source</a></p>
   <p class="muted small">Notifications: email <strong><%= channels.email ? 'on' : 'off' %></strong>, WhatsApp <strong><%= channels.whatsapp ? 'on' : 'off' %></strong></p>
   <div class="chips">
     <a class="chip <%= filter === 'open' ? 'active' : '' %>" href="/admin">To do (<%= counts.open %>)</a>

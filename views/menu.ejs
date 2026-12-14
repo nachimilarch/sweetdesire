@@ -1,0 +1,47 @@
+<%- include('partials/head', { bodyClass: 'menu-page' }) %>
+<section class="page-hero page-hero-sm menu-hero">
+  <div class="wrap">
+    <p class="eyebrow eyebrow-light">Homemade sweets, namkeen and healthy bites</p>
+    <h1>The Menu</h1>
+    <p class="menu-promise">Everything is made to order, with no added colour and no preservatives.</p>
+    <a class="btn btn-wa" href="<%= waLink('Hello Sweet Desire, I saw your menu and would like to order.') %>" data-wa-item="menu-top" target="_blank" rel="noopener">Chat with us on WhatsApp</a>
+  </div>
+</section>
+<nav class="menu-nav" aria-label="Menu sections"><div class="wrap chips">
+  <% groups.forEach(function (g) { %><a class="chip" href="#<%= g.slug %>"><%= g.name %></a><% }) %>
+  <a class="chip" href="#gifting">Gift boxes</a>
+</div></nav>
+<section class="section menu">
+  <div class="wrap">
+    <% groups.forEach(function (g) { %>
+    <div class="menu-group" id="<%= g.slug %>">
+      <h2><%= g.name %> <span class="muted"><%= g.tagline %></span></h2>
+      <ul class="menu-list">
+        <% g.products.forEach(function (p) { %>
+        <li class="menu-item" data-card data-slug="<%= p.slug %>">
+          <a class="menu-thumb" href="/product/<%= p.slug %>"><%- include('partials/product-image', { p: p }) %></a>
+          <div class="menu-text">
+            <h3><a href="/product/<%= p.slug %>"><%= p.name %></a> <span class="menu-tag"><%= p.tag %></span></h3>
+            <p class="menu-desc"><%= p.description %></p>
+            <p class="menu-price"><strong><%= inr(p.options[0].price) %></strong> <span class="muted">for <%= p.options[0].label %><% if (p.options.length > 1) { %>, larger packs available<% } %></span></p>
+          </div>
+          <div class="menu-actions">
+            <button class="btn-add" data-add-to-cart data-slug="<%= p.slug %>" data-option="0"><span>Add</span></button>
+            <a class="menu-wa" href="<%= waLink('Hello Sweet Desire, I would like to order ' + p.name + '.') %>" data-wa-item="<%= p.slug %>" target="_blank" rel="noopener" aria-label="Order <%= p.name %> on WhatsApp">WhatsApp</a>
+          </div>
+        </li>
+        <% }) %>
+      </ul>
+    </div>
+    <% }) %>
+    <div class="menu-gifting" id="gifting">
+      <h2>Gift boxes and bulk orders</h2>
+      <p>For festivals, teams and celebrations, tell us the occasion and we will put the box together with you. WhatsApp us for a quote and details.</p>
+      <a class="btn btn-wa" href="<%= waLink('Hello Sweet Desire, I would like a quote for gift boxes or a bulk order.') %>" data-wa-item="gifting" target="_blank" rel="noopener">Ask for a quote on WhatsApp</a>
+    </div>
+  </div>
+</section>
+<div class="menu-bar">
+  <a class="btn btn-wa btn-block" href="<%= waLink('Hello Sweet Desire, I saw your menu and would like to order.') %>" data-wa-item="menu-bar" target="_blank" rel="noopener">Order on WhatsApp</a>
+</div>
+<%- include('partials/foot') %>

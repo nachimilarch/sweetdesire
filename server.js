@@ -10,6 +10,7 @@ const FAQS = require('./data/faqs');
 const orders = require('./lib/orders');
 const cashfree = require('./lib/cashfree');
 const notify = require('./lib/notify');
+const leads = require('./lib/leads');
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
@@ -66,6 +67,7 @@ app.post('/payment/cashfree/webhook', express.raw({ type: '*/*', limit: '1mb' })
 app.use(compression());
 app.use(express.urlencoded({ extended: false, limit: '200kb' }));
 app.use(express.static(path.join(__dirname, 'public'), { maxAge: '7d' }));
+app.use(leads.middleware);
 
 app.use((req, res, next) => {
   res.locals.SITE = SITE;
@@ -73,7 +75,11 @@ app.use((req, res, next) => {
   res.locals.BUSINESS = BUSINESS;
   res.locals.demoMode = process.env.DEMO_MODE === '1';
   res.locals.inr = inr;
-  res.locals.waLink = waLink;
+  // WhatsApp links carry a "Ref:" tag naming the ad or post that brought the visitor.
+  const ref = leads.refTag(res.locals.source);
+  res.locals.refTag = ref;
+  res.locals.waLink = (text) => waLink(ref ? `${text}\n\n${ref}` : text);
+  res.locals.tracking = { ga4: /^G-[A-Z0-9]+$/.test(process.env.GA4_ID || '') ? process.env.GA4_ID : '', pixel: /^\d{6,20}$/.test(process.env.META_PIXEL_ID || '') ? process.env.META_PIXEL_ID : '' };
   res.locals.path = req.path;
   res.locals.CATEGORIES = CATEGORIES;
   res.locals.STAGES = STAGES;
@@ -181,6 +187,23 @@ app.get('/product/:slug', (req, res, next) => {
   res.render('product', { title: `${product.name}: Homemade ${category.name}`, product, category, related });
 });
 
+// The page every ad and post links to: the whole menu on one screen, with WhatsApp one tap away.
+// Ads and posts link here with their own ?src= tag, for example /menu?src=meta-ad.
+app.get('/menu', (req, res) => {
+  Object.assign(res.locals.meta, {
+    canonical: SITE_URL + '/menu',
+    description: `The full Sweet Desire menu: ${PRODUCTS.length} homemade sweets, namkeen and healthy bites. Order online or chat with us on WhatsApp.`,
+  });
+  const groups = CATEGORIES.map((c) => ({ ...c, products: PRODUCTS.filter((p) => p.category === c.slug) }));
+  res.render('menu', { title: 'Menu', groups });
+});
+
+// WhatsApp taps, sent by the browser with navigator.sendBeacon just before WhatsApp opens.
+app.post('/t/wa', (req, res) => {
+  leads.logTap(req, res);
+  res.status(204).end();
+});
+
 const pages = [
   ['/gifting', 'gifting', 'Gifting & Bulk Orders', 'Corporate gifting, custom gift boxes and bulk orders of homemade sweets and namkeen for weddings, festivals and teams. Request a quote on WhatsApp.'],
   ['/about', 'about', 'Our Story', 'Sweet Desire began in a home kitchen to bring back authentic, unadulterated sweets and namkeen. Small batches, pure ingredients, traditional recipes.'],
@@ -210,12 +233,12 @@ app.get('/checkout', (req, res) => {
 
 app.get('/robots.txt', (req, res) => {
   res.type('text/plain').send(
-    ['User-agent: *', 'Allow: /', 'Disallow: /admin', 'Disallow: /checkout', 'Disallow: /cart', 'Disallow: /order/', 'Disallow: /feedback/', 'Disallow: /payment/', '', `Sitemap: ${SITE_URL}/sitemap.xml`].join('\n')
+    ['User-agent: *', 'Allow: /', 'Disallow: /admin', 'Disallow: /checkout', 'Disallow: /cart', 'Disallow: /order/', 'Disallow: /feedback/', 'Disallow: /payment/', 'Disallow: /t/', '', `Sitemap: ${SITE_URL}/sitemap.xml`].join('\n')
   );
 });
 
 app.get('/sitemap.xml', (req, res) => {
-  const urls = ['/', '/shop', ...CATEGORIES.map((c) => `/shop?category=${c.slug}`), ...PRODUCTS.map((p) => `/product/${p.slug}`), ...pages.map(([r]) => r)];
+  const urls = ['/', '/shop', '/menu', ...CATEGORIES.map((c) => `/shop?category=${c.slug}`), ...PRODUCTS.map((p) => `/product/${p.slug}`), ...pages.map(([r]) => r)];
   const body = urls.map((u) => `  <url><loc>${(SITE_URL + u).replace(/&/g, '&amp;')}</loc></url>`).join('\n');
   res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`);
 });
@@ -312,6 +335,7 @@ app.post('/checkout', async (req, res) => {
     customer: values,
     ...cart,
     paymentMethod: method,
+    source: res.locals.source,
     status: method === 'online' ? 'awaiting_payment' : 'pending_confirmation',
   });
 
@@ -451,6 +475,22 @@ app.post('/admin/order/:id', adminAuth, async (req, res, next) => {
     await recordEvent(order.id, 'dispatched', { stage: 'dispatched', tracking });
   }
   res.redirect(`/admin/order/${order.id}?saved=1`);
+});
+
+// ---------- Admin: leads by source ----------
+
+app.get('/admin/leads', adminAuth, (req, res) => {
+  const days = { 7: 7, 30: 30, 90: 90, all: 0 }[req.query.days] ?? 30;
+  res.render('admin-leads', { title: 'Leads by source', days, report: leads.report({ days, orders: orders.list() }), presets: leads.PRESETS, saved: req.query.saved });
+});
+
+app.post('/admin/leads/sale', adminAuth, (req, res) => {
+  if (Number(req.body.amount) > 0) leads.logManualSale(req.body);
+  res.redirect(`/admin/leads?days=${encodeURIComponent(req.body.days || '30')}&saved=1`);
+});
+
+app.get('/admin/leads.csv', adminAuth, (req, res) => {
+  res.type('text/csv').attachment(`sweetdesire-lead-events-${new Date().toISOString().slice(0, 10)}.csv`).send(leads.csv());
 });
 
 app.use((req, res) => {

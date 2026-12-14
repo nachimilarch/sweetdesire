@@ -1,6 +1,19 @@
 // Motion and page behaviour. Everything here is progressive: the site works without it,
 // and prefers-reduced-motion switches the decorative parts off.
 (function () {
+  // Logs each WhatsApp tap (with the page and product) so leads can be counted by source.
+  // sendBeacon survives the page switching to WhatsApp; it never delays the tap.
+  window.sdTrackWa = function (item) {
+    var body = new URLSearchParams({ page: location.pathname, item: item || '' });
+    try { if (!(navigator.sendBeacon && navigator.sendBeacon('/t/wa', body))) fetch('/t/wa', { method: 'POST', body: body, keepalive: true }); } catch (e) {}
+    try { if (window.fbq) fbq('track', 'Contact'); if (window.gtag) gtag('event', 'generate_lead', { method: 'whatsapp' }); } catch (e) {}
+  };
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="https://wa.me/"]');
+    if (!a || a.getAttribute('href').indexOf('/' + window.WA_PHONE) === -1) return;
+    var pdp = document.querySelector('[data-pdp]');
+    window.sdTrackWa(a.getAttribute('data-wa-item') || (pdp ? pdp.getAttribute('data-slug') : ''));
+  }, true);
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine = window.matchMedia('(pointer: fine)').matches;
   var root = document.documentElement;

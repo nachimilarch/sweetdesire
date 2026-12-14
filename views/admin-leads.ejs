@@ -1,0 +1,74 @@
+<%- include('partials/head') %>
+<section class="section admin"><div class="wrap">
+  <p><a href="/admin">&larr; Orders</a></p>
+  <h1>Leads by source</h1>
+  <div class="chips">
+    <% [['7', 'Last 7 days'], ['30', 'Last 30 days'], ['90', 'Last 90 days'], ['all', 'All time']].forEach(function (d) { %>
+      <a class="chip <%= String(days || 'all') === d[0] ? 'active' : '' %>" href="/admin/leads?days=<%= d[0] %>"><%= d[1] %></a>
+    <% }) %>
+  </div>
+  <% if (saved) { %><p class="leads-note">WhatsApp sale saved.</p><% } %>
+
+  <div class="leads-kpis">
+    <div><strong><%= report.tracked.visitors %></strong><span>visitors from tracked links</span></div>
+    <div><strong><%= report.tracked.tappers %></strong><span>of them tapped WhatsApp</span></div>
+    <div><strong><%= report.tracked.sales %></strong><span>sales from tracked links</span></div>
+    <div><strong><%= inr(report.tracked.value) %></strong><span>sales value from tracked links</span></div>
+  </div>
+
+  <% if (!report.rows.length) { %><p class="muted">No tracked visits yet. Use the links below in every post, story, ad and flyer.</p><% } else { %>
+  <div class="table-wrap"><table class="admin-table">
+    <thead><tr><th>Source</th><th class="num">Visitors</th><th class="num">Tapped WhatsApp</th><th class="num">Tap rate</th><th class="num">Website orders</th><th class="num">WhatsApp sales</th><th class="num">Sales value</th></tr></thead>
+    <tbody>
+    <% report.rows.forEach(function (r) { %>
+      <tr>
+        <td><strong><%= r.src %></strong><% if (r.src === 'direct') { %><br><span class="muted small">no tracked link</span><% } %></td>
+        <td class="num"><%= r.src === 'direct' ? '–' : r.visitors %></td>
+        <td class="num"><%= r.tappers %></td>
+        <td class="num"><%= r.src !== 'direct' && r.visitors ? Math.round(100 * r.tappers / r.visitors) + '%' : '–' %></td>
+        <td class="num"><%= r.siteOrders %></td>
+        <td class="num"><%= r.waSales %></td>
+        <td class="num"><%= inr(r.value) %></td>
+      </tr>
+    <% }) %>
+    </tbody>
+  </table></div>
+  <% } %>
+  <p class="muted small">Visitors counts people who arrived through a tracked link. A WhatsApp tap is a lead, not a sale. Website orders count once they are paid or confirmed. WhatsApp sales count only when recorded below.</p>
+
+  <% if (report.topItems.length) { %>
+  <h2>Most asked about on WhatsApp</h2>
+  <p><% report.topItems.forEach(function (it, i) { %><%= i ? ' · ' : '' %><%= it[0] %> (<%= it[1] %>)<% }) %></p>
+  <% } %>
+
+  <h2>Record a WhatsApp sale</h2>
+  <p class="muted small">When a WhatsApp chat becomes an order, record it here. The customer's first message ends with "Ref: SOURCE"; pick that source. With no Ref line, pick direct.</p>
+  <form method="post" action="/admin/leads/sale" class="leads-form">
+    <input type="hidden" name="days" value="<%= days || 'all' %>">
+    <label>Source
+      <select name="src">
+        <option value="direct">direct (no Ref)</option>
+        <% presets.forEach(function (p) { %><option value="<%= p[0] %>"><%= p[0] %></option><% }) %>
+        <% report.rows.filter(function (r) { return r.src !== 'direct' && !presets.some(function (p) { return p[0] === r.src; }); }).forEach(function (r) { %><option value="<%= r.src %>"><%= r.src %></option><% }) %>
+      </select>
+    </label>
+    <label>Order value (₹)<input name="amount" type="number" min="1" step="1" required></label>
+    <label>Customer or note<input name="note" maxlength="200"></label>
+    <button class="btn btn-sm">Save sale</button>
+  </form>
+  <% if (report.recentSales.length) { %>
+  <div class="table-wrap"><table class="admin-table">
+    <thead><tr><th>Recorded</th><th>Source</th><th class="num">Value</th><th>Note</th></tr></thead>
+    <tbody><% report.recentSales.forEach(function (s) { %><tr><td><%= new Date(s.at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Kolkata' }) %></td><td><%= s.src %></td><td class="num"><%= inr(s.amount) %></td><td><%= s.note %></td></tr><% }) %></tbody>
+  </table></div>
+  <% } %>
+
+  <h2>Tracked links</h2>
+  <p class="muted small">Every post, ad and flyer should use its own link. Any name works after <code>?src=</code>, for example <code>?src=diwali-reel</code>. Google and Meta ads are also recognised from their own click IDs and UTM tags.</p>
+  <div class="table-wrap leads-links"><table class="admin-table">
+    <tbody><% presets.forEach(function (p) { %><tr><td><%= p[1] %></td><td><code><%= SITE_URL %>/menu?src=<%= p[0] %></code></td></tr><% }) %></tbody>
+  </table></div>
+
+  <p><a class="btn btn-outline btn-sm" href="/admin/leads.csv">Download all events (CSV)</a></p>
+</div></section>
+<%- include('partials/foot') %>
