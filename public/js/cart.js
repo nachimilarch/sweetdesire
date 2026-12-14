@@ -3,6 +3,8 @@
 (function () {
   var KEY = 'sd_cart';
   var catalog = window.CATALOG || {};
+  // Adds the "Ref:" tag naming the ad or post that brought the visitor (empty for direct visits).
+  function withRef(text) { return window.SD_REF ? text + '\n\n' + window.SD_REF : text; }
 
   function load() {
     try {
@@ -164,7 +166,7 @@
     var t = totals(items);
     fillSummary(t);
     var wa = document.querySelector('[data-cart-wa]');
-    if (wa) wa.href = 'https://wa.me/' + (window.WA_PHONE || '917013490325') + '?text=' + encodeURIComponent(waCartText(items, t));
+    if (wa) wa.href = 'https://wa.me/' + (window.WA_PHONE || '917013490325') + '?text=' + encodeURIComponent(withRef(waCartText(items, t)));
   }
 
   function renderCheckout() {
@@ -201,7 +203,7 @@
       var barPrice = document.querySelector('[data-bar-price]');
       if (barPrice) barPrice.textContent = s.getAttribute('data-price') + ' \u00B7 ' + s.getAttribute('data-label');
       var url = new URL(wa.href);
-      url.searchParams.set('text', 'Hello Sweet Desire, I would like to order ' + catalog[slug].name + ' (' + s.getAttribute('data-label') + ') x ' + qty() + '.');
+      url.searchParams.set('text', withRef('Hello Sweet Desire, I would like to order ' + catalog[slug].name + ' (' + s.getAttribute('data-label') + ') x ' + qty() + '.'));
       wa.href = url.toString();
     }
     root.querySelectorAll('input[name="weight"]').forEach(function (r) { r.addEventListener('change', update); });
@@ -227,7 +229,8 @@
         var v = String(f.get(pair[1]) || '').trim();
         if (v) lines.push(pair[0] + ': ' + v);
       });
-      window.open('https://wa.me/' + form.getAttribute('data-phone') + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+      if (window.sdTrackWa) window.sdTrackWa('gifting-quote');
+      window.open('https://wa.me/' + form.getAttribute('data-phone') + '?text=' + encodeURIComponent(withRef(lines.join('\n'))), '_blank', 'noopener');
     });
   }
 

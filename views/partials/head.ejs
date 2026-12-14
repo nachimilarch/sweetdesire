@@ -23,8 +23,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
   <script>document.documentElement.classList.add('js');try{if(!sessionStorage.getItem('sd_seen')&&location.pathname==='/')document.documentElement.classList.add('intro')}catch(e){}</script>
-  <link rel="stylesheet" href="/css/style.css?v=25">
-  <link rel="stylesheet" href="/css/premium.css?v=25">
+<% if (tracking.ga4 && !path.startsWith('/admin')) { %>  <script async src="https://www.googletagmanager.com/gtag/js?id=<%= tracking.ga4 %>"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','<%= tracking.ga4 %>');</script>
+<% } %><% if (tracking.pixel && !path.startsWith('/admin')) { %>  <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','<%= tracking.pixel %>');fbq('track','PageView');</script>
+<% } %>  <link rel="stylesheet" href="/css/style.css?v=26">
+  <link rel="stylesheet" href="/css/premium.css?v=26">
 </head>
 <body class="<%= typeof bodyClass !== 'undefined' ? bodyClass : '' %>">
 <% if (demoMode) { %><div class="demo-bar">Sample site for review. Orders here are not real and no payment is taken.</div><% } %>
